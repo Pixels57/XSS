@@ -1,0 +1,8 @@
+
+FROM python:3.11-slim
+WORKDIR /opt/reverse
+COPY requirements.txt /opt/reverse/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY reverse_proxy.py /opt/reverse/reverse_proxy.py
+EXPOSE 3100
+CMD ["python", "/opt/reverse/reverse_proxy.py"]

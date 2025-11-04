@@ -1,0 +1,7 @@
+id,level,type,payload,description,approved_by,approval_time,notes
+p1,beginner,reflected,<script>alert('xss-level0')</script>,Basic reflected alert,,,
+p2,beginner,clickjacking,<transparent-overlay>,Attacker overlay demo (attacker side),,,
+p3,intermediate,stored,<script>alert('stored-intermediate')</script>,Stored XSS persistence test,,,
+p4,intermediate,dom,#<script>alert('dom-intermediate')</script>,DOM-XSS via fragment test,,,
+p5,advanced,ui-chain,<div class='fake-modal'>...alert('ui-chain')...</div>,Benign modal overlay that triggers alert on Confirm,,,
+p6,advanced,obfuscated,&lt;img src=x onerror=alert('x')&gt;,Obfuscated img-onerror style payload (in entity form),,,

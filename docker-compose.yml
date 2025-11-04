@@ -1,0 +1,24 @@
+
+version: '3.7'
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "3000:3000"
+  webgoat:
+    image: webgoat/webgoat:8.2
+    ports:
+      - "8080:8080"
+  attacker:
+    image: nginx:stable
+    volumes:
+      - ./attacker_site:/usr/share/nginx/html:ro
+      - ./nginx_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8081:80"
+  reverse-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.reverseproxy
+    ports:
+      - "3100:3100"
